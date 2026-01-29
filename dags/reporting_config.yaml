@@ -1,0 +1,27 @@
+reports:
+  - name: "campaign_performance"
+    customer_id: "1234567890"
+    query: |
+      SELECT
+        campaign.id,
+        campaign.name,
+        metrics.impressions,
+        metrics.clicks,
+        metrics.cost_micros
+      FROM campaign
+      WHERE segments.date DURING LAST_7_DAYS
+    gcs_bucket: "my-reporting-bucket"
+    gcs_path: "google_ads/campaign_performance.csv"
+
+  - name: "ad_group_performance"
+    customer_id: "1234567890"
+    query: |
+      SELECT
+        ad_group.id,
+        ad_group.name,
+        metrics.impressions,
+        metrics.clicks
+      FROM ad_group
+      WHERE segments.date DURING LAST_7_DAYS
+    gcs_bucket: "my-reporting-bucket"
+    gcs_path: "google_ads/ad_group_performance.csv"
